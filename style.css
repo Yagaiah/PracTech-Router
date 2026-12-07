@@ -1,0 +1,626 @@
+/* ============================================================
+   PracTech Router — shared stylesheet (v2, techy redesign)
+   ------------------------------------------------------------
+   Palette (dominant blocks of ultramarine + pitch black):
+     --ultramarine:       #3F00FF   (main brand blue)
+     --ultramarine-bright:#6B3FFF   (glow / hover)
+     --ultramarine-dim:   #2A00AA   (borders / depth)
+     --pitch-black:       #050505   (body background)
+     --black-soft:        #0A0A12   (cards / panels)
+     --light-blue:        #E6E1FF   (secondary text)
+     --blue-dim:          #A89FFF   (labels)
+     --white:             #FFFFFF   (primary text)
+   ============================================================ */
+
+:root {
+  --ultramarine: #3F00FF;
+  --ultramarine-bright: #6B3FFF;
+  --ultramarine-dim: #2A00AA;
+  --pitch-black: #050505;
+  --black-soft: #0A0A12;
+  --light-blue: #E6E1FF;
+  --blue-dim: #A89FFF;
+  --white: #FFFFFF;
+  --max-width: 1120px;
+  --radius: 6px;
+  --mono: "SFMono-Regular", "Consolas", "Liberation Mono", "Courier New", monospace;
+}
+
+/* ---------- Reset & base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.65;
+  color: var(--white);
+  background-color: var(--pitch-black);
+  /* Subtle dot grid — gives the page a "circuit board" feel */
+  background-image:
+    radial-gradient(rgba(63, 0, 255, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(63, 0, 255, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px, 48px 48px;
+  background-position: 0 0, 12px 12px;
+  background-attachment: fixed;
+}
+
+/* Custom scrollbar — techy and on-brand */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--pitch-black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ultramarine);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ultramarine-bright);
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  color: var(--ultramarine);
+  background: var(--white);
+  text-decoration: none;
+  border-radius: 0 0 var(--radius) 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* ---------- Layout wrapper ---------- */
+.wrapper {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 0 1.75rem;
+  background-color: var(--ultramarine);
+  /* Circuit-grid overlay on top of ultramarine */
+  background-image:
+    linear-gradient(90deg, rgba(5, 5, 5, 0.18) 1px, transparent 1px),
+    linear-gradient(rgba(5, 5, 5, 0.18) 1px, transparent 1px);
+  background-size: 30px 30px;
+  border-bottom: 4px solid var(--pitch-black);
+}
+
+/* Soft radial glow behind the title */
+.site-header::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 20%;
+  width: 600px;
+  height: 600px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Faint scanline texture */
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(5, 5, 5, 0.08) 0px,
+    rgba(5, 5, 5, 0.08) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  pointer-events: none;
+}
+
+.site-header .wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+.site-name {
+  margin: 0;
+  font-size: 2.4rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.site-name a {
+  color: var(--white);
+  text-decoration: none;
+  text-shadow:
+    0 0 20px rgba(255, 255, 255, 0.5),
+    0 2px 0 rgba(5, 5, 5, 0.4);
+}
+
+.site-name a:hover,
+.site-name a:focus {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.tagline {
+  margin: 0.5rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--pitch-black);
+  font-weight: 700;
+}
+
+/* Small blinking block cursor after the tagline */
+.tagline::after {
+  content: "_";
+  animation: blink 1.1s steps(1) infinite;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.site-nav {
+  background-color: var(--pitch-black);
+  border-bottom: 2px solid var(--ultramarine);
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  position: relative;
+  display: block;
+  padding: 0.95rem 1.15rem;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--blue-dim);
+  text-decoration: none;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.site-nav a::before {
+  content: "> ";
+  color: var(--ultramarine-bright);
+  opacity: 0;
+  margin-right: 0;
+  transition: opacity 0.2s ease, margin-right 0.2s ease;
+}
+
+.site-nav a:hover,
+.site-nav a:focus {
+  color: var(--white);
+  background-color: rgba(63, 0, 255, 0.25);
+}
+
+.site-nav a:hover::before,
+.site-nav a:focus::before {
+  opacity: 1;
+  margin-right: 4px;
+}
+
+/* Active page — glowing bar underneath */
+.site-nav a[aria-current="page"] {
+  color: var(--white);
+  background-color: var(--ultramarine);
+}
+
+.site-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--ultramarine-bright);
+  box-shadow: 0 0 12px var(--ultramarine-bright);
+}
+
+/* ============================================================
+   MAIN
+   ============================================================ */
+main {
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+main > h1 {
+  margin-top: 0;
+  font-size: 2.5rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+  color: var(--white);
+  text-shadow: 0 0 24px rgba(63, 0, 255, 0.55);
+}
+
+/* Techy "//" prefix on page titles */
+main > h1::before {
+  content: "// ";
+  color: var(--ultramarine-bright);
+  font-family: var(--mono);
+  font-weight: 700;
+}
+
+h2 {
+  margin-top: 2.5rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: var(--white);
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--ultramarine);
+}
+
+h3 {
+  margin-top: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--light-blue);
+}
+
+p, li, dt, dd {
+  color: var(--white);
+}
+
+/* ============================================================
+   HERO — styled as a terminal window
+   ============================================================ */
+.hero {
+  position: relative;
+  margin: 0 0 2.5rem;
+  padding: 3.25rem 2rem 2.25rem;
+  background-color: var(--black-soft);
+  border: 1px solid var(--ultramarine);
+  border-radius: var(--radius);
+  box-shadow:
+    0 0 40px rgba(63, 0, 255, 0.25),
+    inset 0 0 80px rgba(63, 0, 255, 0.06);
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(63, 0, 255, 0.03) 0px,
+    rgba(63, 0, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Terminal title bar */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background-color: var(--ultramarine);
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+}
+
+/* Three black "window" dots */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 14px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pitch-black);
+  box-shadow:
+    16px 0 0 var(--pitch-black),
+    32px 0 0 var(--pitch-black);
+}
+
+.hero h1 {
+  margin-top: 0;
+  font-size: 2.75rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  color: var(--white);
+  text-shadow:
+    0 0 20px rgba(107, 63, 255, 0.9),
+    0 0 45px rgba(63, 0, 255, 0.55);
+}
+
+.hero p {
+  font-size: 1.05rem;
+  color: var(--light-blue);
+}
+
+/* ============================================================
+   CARD GRID
+   ============================================================ */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+/* ============================================================
+   CARDS — black panels with ultramarine corner brackets
+   ============================================================ */
+.card {
+  position: relative;
+  padding: 1.75rem;
+  background-color: var(--black-soft);
+  border: 1px solid rgba(63, 0, 255, 0.35);
+  border-radius: var(--radius);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* Four corner brackets drawn with background gradients */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.9;
+  background:
+    linear-gradient(var(--ultramarine), var(--ultramarine)) top left / 18px 2px no-repeat,
+    linear-gradient(var(--ultramarine), var(--ultramarine)) top left / 2px 18px no-repeat,
+    linear-gradient(var(--ultramarine), var(--ultramarine)) top right / 18px 2px no-repeat,
+    linear-gradient(var(--ultramarine), var(--ultramarine)) top right / 2px 18px no-repeat,
+    linear-gradient(var(--ultramarine), var(--ultramarine)) bottom left / 18px 2px no-repeat,
+    linear-gradient(var(--ultramarine), var(--ultramarine)) bottom left / 2px 18px no-repeat,
+    linear-gradient(var(--ultramarine), var(--ultramarine)) bottom right / 18px 2px no-repeat,
+    linear-gradient(var(--ultramarine), var(--ultramarine)) bottom right / 2px 18px no-repeat;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ultramarine);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(63, 0, 255, 0.45);
+}
+
+.card h2,
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  color: var(--light-blue);
+  font-weight: 800;
+}
+
+.card p {
+  color: var(--light-blue);
+}
+
+/* ============================================================
+   DETAILS LIST — styled as a data readout
+   ============================================================ */
+.details {
+  margin: 0;
+}
+
+.details dt {
+  margin-top: 1rem;
+  margin-bottom: 0.15rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--blue-dim);
+}
+
+.details dt:first-child {
+  margin-top: 0;
+}
+
+.details dd {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--white);
+}
+
+.details em {
+  color: var(--blue-dim);
+  font-style: normal;
+}
+
+/* ============================================================
+   PANEL — solid ultramarine info block
+   ============================================================ */
+.panel {
+  margin-top: 2.5rem;
+  padding: 2rem 1.75rem;
+  background-color: var(--ultramarine);
+  border: 2px solid var(--pitch-black);
+  border-radius: var(--radius);
+  box-shadow: 0 0 30px rgba(63, 0, 255, 0.35);
+}
+
+.panel h2 {
+  margin-top: 0;
+  color: var(--white);
+  border-bottom: 2px solid var(--pitch-black);
+}
+
+.panel p,
+.panel li {
+  color: var(--light-blue);
+}
+
+.panel strong {
+  color: var(--white);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+  padding: 0.85rem 1.4rem;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  color: var(--white);
+  background-color: var(--ultramarine);
+  border: 1px solid var(--ultramarine-bright);
+  border-radius: var(--radius);
+  box-shadow: 0 0 20px rgba(63, 0, 255, 0.45);
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.button::after {
+  content: "→";
+  transition: transform 0.2s ease;
+}
+
+.button:hover,
+.button:focus {
+  background-color: var(--ultramarine-bright);
+  box-shadow: 0 0 40px rgba(107, 63, 255, 0.85);
+  transform: translateY(-2px);
+}
+
+.button:hover::after,
+.button:focus::after {
+  transform: translateX(4px);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  position: relative;
+  margin-top: 3rem;
+  padding: 2rem 0;
+  background-color: var(--pitch-black);
+  background-image:
+    linear-gradient(90deg, rgba(63, 0, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(rgba(63, 0, 255, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border-top: 4px solid var(--ultramarine);
+}
+
+.site-footer p {
+  margin: 0.35rem 0;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.4px;
+  color: var(--blue-dim);
+}
+
+.site-footer strong {
+  color: var(--white);
+}
+
+.site-footer em {
+  color: var(--light-blue);
+  font-style: normal;
+}
+
+/* ============================================================
+   FOCUS VISIBILITY (accessibility)
+   ============================================================ */
+a:focus-visible,
+button:focus-visible,
+.button:focus-visible,
+.card:focus-within {
+  outline: 2px solid var(--ultramarine-bright);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(107, 63, 255, 0.25);
+}
+
+/* Remove default outline only when we have a replacement */
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 700px) {
+  .site-name {
+    font-size: 1.75rem;
+  }
+
+  .tagline {
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+  }
+
+  .hero {
+    padding: 2.75rem 1.25rem 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  main > h1 {
+    font-size: 1.9rem;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+  }
+
+  .site-nav a {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.82rem;
+  }
+
+  .site-nav a::before {
+    display: none;
+  }
+
+  .card {
+    padding: 1.4rem;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
